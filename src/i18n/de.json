@@ -221,5 +221,7 @@
   "Three Knights Game": "Drei Springer",
   "Various": "Verschiedene",
   "Vienna": "Wiener",
-  "install_app": "Installiere die App"
+  "install_app": "Installiere die App",
+  "moves": "Züge",
+  "games": "Partien"
 }
