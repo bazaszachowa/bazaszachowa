@@ -2,6 +2,7 @@ import axios, { type AxiosResponse } from "axios";
 import { useEffect, useState } from "react";
 
 import Content from "../components/app/Content";
+import InstallButton from "../components/app/InstallButton";
 import { useI18n } from "../context/useI18n";
 import { API } from "../settings";
 
@@ -49,29 +50,36 @@ const Downloads = () => {
 
   return (
     <Content>
-      {t("base")}
-      <ul>
-        {dumps.map((item) => (
-          <li key={item.name}>
-            <p>
-              <a href={item.webViewLink}>{item.name}</a>
-              {` - ${item.description}, `}
-              {formatFileSize(Number.parseInt(item.size) || 0)}
-            </p>
-            <p>
-              {t("download.modified")}: {formatDate(item.modifiedTime)}{" "}
-            </p>
+      <p>
+        <InstallButton />
+      </p>
+      <p>
+        {t("base")}
+        <ul>
+          {dumps.map((item) => (
+            <li key={item.name}>
+              <p>
+                <a href={item.webViewLink}>{item.name}</a>
+                {` - ${item.description}, `}
+                {formatFileSize(Number.parseInt(item.size) || 0)}
+              </p>
+              <p>
+                {t("download.modified")}: {formatDate(item.modifiedTime)}{" "}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </p>
+      <p>
+        {t("download.tools")}
+        <ul>
+          <li>
+            <a href="https://github.com/KulAndy/chess-scrappers">
+              {t("download.scrappers")}
+            </a>
           </li>
-        ))}
-      </ul>
-      {t("download.tools")}
-      <ul>
-        <li>
-          <a href="https://github.com/KulAndy/chess-scrappers">
-            {t("download.scrappers")}
-          </a>
-        </li>
-      </ul>
+        </ul>
+      </p>
       <p>
         <a href="https://github.com/KulAndy/bazaszachowa/tree/react/src/i18n">
           {t("download.translation")}
