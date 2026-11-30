@@ -219,5 +219,7 @@
   "Three Knights Game": "Three Knights Game",
   "Various": "Various",
   "Vienna": "Vienna",
-  "install_app": "Install app"
+  "install_app": "Install app",
+  "moves": "moves",
+  "games": "games"
 }

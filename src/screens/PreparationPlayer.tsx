@@ -1,5 +1,12 @@
 import "../styles/PreparationPlayer.scss";
-import { Box, CircularProgress, Stack, Typography } from "@mui/material";
+import {
+  Box,
+  CircularProgress,
+  Stack,
+  Tab,
+  Tabs,
+  Typography,
+} from "@mui/material";
 import axios, { type AxiosResponse } from "axios";
 import { debounce, noop } from "es-toolkit";
 import { useCallback, useEffect, useState } from "react";
@@ -29,6 +36,7 @@ const PreparationPlayer = ({
   const [tree, setTree] = useState<StatsItem[]>([]);
   const [fen, setFen] = useState<string | undefined>();
   const [loaded, setLoaded] = useState(false);
+  const [activeTab, setActiveTab] = useState(0);
 
   const [doMove, setDoMove] = useState(() => noop);
   const [gamesFilter, setGamesFilter] = useState<number[]>([]);
@@ -184,6 +192,10 @@ const PreparationPlayer = ({
     setBoardSize((previousSize) => Math.max(previousSize - 25, 100));
   }, []);
 
+  useEffect(() => {
+    setActiveTab(0);
+  }, [player, color]);
+
   return (
     <Box id="preparation">
       <Typography gutterBottom variant="h4">
@@ -228,13 +240,45 @@ const PreparationPlayer = ({
               )}
               {games.length > 0 && (
                 <>
+                  <Tabs
+                    onChange={(_, value: number) => setActiveTab(value)}
+                    sx={
+                      {
+                        flexShrink: 0,
+                        width: "100%",
+                      } as const
+                    }
+                    value={activeTab}
+                    variant="fullWidth"
+                  >
+                    <Tab id="moves-tab" label={t("moves")} />
+                    <Tab id="games-tab" label={t("games")} />
+                  </Tabs>
                   <Box
-                    sx={{ maxHeight: boardSize / 2, overflow: "auto" } as const}
+                    aria-labelledby="moves-tab"
+                    role="tabpanel"
+                    sx={
+                      {
+                        display: activeTab === 0 ? "block" : "none",
+                        maxHeight: boardSize,
+                        overflow: "auto",
+                        width: "100%",
+                      } as const
+                    }
                   >
                     <PositionMoves doMove={doMove} games={games} stats={tree} />
                   </Box>
                   <Box
-                    sx={{ maxHeight: boardSize / 2, overflow: "auto" } as const}
+                    aria-labelledby="games-tab"
+                    role="tabpanel"
+                    sx={
+                      {
+                        display: activeTab === 1 ? "block" : "none",
+                        maxHeight: boardSize,
+                        overflow: "auto",
+                        width: "100%",
+                      } as const
+                    }
                   >
                     <GamesTable
                       games={games.filter((game) =>

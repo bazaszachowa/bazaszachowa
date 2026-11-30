@@ -10,8 +10,13 @@
   "rules": {
     "prettier/prettier": true,
     "order/order": ["custom-properties", "declarations"],
+
     "@stylistic/string-quotes": "double",
+    "@stylistic/scss/string-quotes": "double",
+
     "@stylistic/declaration-colon-space-after": null,
+    "@stylistic/scss/declaration-colon-space-after": null,
+
     "selector-no-qualifying-type": null,
     "selector-max-id": 3,
     "selector-max-compound-selectors": 4,
