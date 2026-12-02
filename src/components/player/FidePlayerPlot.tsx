@@ -1,5 +1,3 @@
-/* eslint-disable i18next/no-literal-string */
-
 import { Box, Paper, Typography } from "@mui/material";
 import axios from "axios";
 import { useEffect, useMemo, useState } from "react";
@@ -14,6 +12,7 @@ import {
   YAxis,
 } from "recharts";
 
+import { useI18n } from "../../context/useI18n";
 import { API } from "../../settings";
 
 import FideTooltip from "./FideTooltip";
@@ -54,6 +53,7 @@ interface Properties {
 }
 
 const FidePlayerPlot = ({ fideid }: Properties) => {
+  const { t } = useI18n();
   const [history, setHistory] = useState<FideStep[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<null | string>(null);
@@ -115,7 +115,7 @@ const FidePlayerPlot = ({ fideid }: Properties) => {
   }, [history]);
 
   if (loading) {
-    return <div>Loading rating history...</div>;
+    return <div>{t("player.loading_stats")}</div>;
   }
 
   if (loadError) {
@@ -123,7 +123,7 @@ const FidePlayerPlot = ({ fideid }: Properties) => {
   }
 
   if (history.length === 0) {
-    return <div>No rating history available.</div>;
+    return null;
   }
 
   return (
