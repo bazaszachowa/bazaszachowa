@@ -35,7 +35,11 @@ const mainBoxStyles = {
   border: "1px solid",
   borderColor: "divider",
   borderRadius: 2,
+  boxSizing: "border-box",
+  display: "flex",
+  flexDirection: "column",
   height: 450,
+  minHeight: 450,
   p: 2,
   width: "100%",
 };
@@ -43,7 +47,7 @@ const mainBoxStyles = {
 const composedChartStyles = {
   bottom: 35,
   left: 5,
-  right: 20,
+  right: 5,
   top: 10,
 };
 const axisStyle = { fill: "#64748b", fontSize: 11 };
@@ -131,7 +135,6 @@ const FidePlayerPlot = ({ fideid }: Properties) => {
       <Typography color="text.primary" variant="h6">
         {fideid}
       </Typography>
-
       <ResponsiveContainer>
         <ComposedChart data={history} margin={composedChartStyles}>
           <CartesianGrid

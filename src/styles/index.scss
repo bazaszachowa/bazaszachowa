@@ -80,7 +80,7 @@ input[type="submit"]::first-letter {
     background-color: #000;
   }
 
-  img#graph {
+  .graph > img {
     filter: invert(100%) hue-rotate(100deg);
   }
 

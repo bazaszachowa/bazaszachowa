@@ -248,7 +248,7 @@ const Player = () => {
               <OpeningsStats name={name || ""} stats={stats} />
             )}
           </div>
-          <div id="graph">
+          <div className="graph">
             {fidePlayers.length > 0 ? (
               fidePlayers.map((player) => (
                 <FidePlayerPlot fideid={player.fideid} key={player.fideid} />
