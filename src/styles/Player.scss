@@ -59,6 +59,35 @@
       list-style: "▶";
     }
   }
+
+  .graph {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+
+    box-sizing: border-box;
+    min-width: 0;
+    height: auto;
+  }
+
+  /* stylelint-disable selector-class-pattern */
+  .graph > .MuiPaper-root {
+    flex: 0 0 auto;
+
+    box-sizing: border-box;
+    width: min(850px, 90vw);
+    height: 450px;
+    min-height: 450px;
+  }
+  /* stylelint-enable selector-class-pattern */
+
+  .graph > img {
+    display: block;
+    width: min(850px, 90vw);
+    max-width: 100%;
+    height: auto;
+  }
 }
 
 #player .cr-data,
@@ -74,7 +103,7 @@
 #player #container {
   display: flex;
   width: fit-content;
-  margin: auto;
+  margin: 10px auto;
   border: 0;
 }
 
@@ -83,11 +112,25 @@
     #container {
       flex-direction: column !important;
       align-items: center;
+      width: 100%;
     }
 
-    img {
-      width: min(95vw, 95vh) !important;
-      height: min(95vw, 95vh) !important;
+    .graph {
+      width: 100%;
+      padding: 0 8px;
+    }
+
+    /* stylelint-disable selector-class-pattern */
+    .graph > .MuiPaper-root {
+      width: 100% !important;
+      height: 380px !important;
+      min-height: 380px;
+    }
+    /* stylelint-enable selector-class-pattern */
+
+    .graph > img {
+      width: 100% !important;
+      height: auto !important;
     }
 
     .cr-foto {

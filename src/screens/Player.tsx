@@ -12,6 +12,7 @@ import type { CrPlayerType } from "../components/player/CrPlayer";
 import CrPlayersList from "../components/player/CrPlayerList";
 import type { FidePlayerType } from "../components/player/FidePlayer";
 import FidePlayersList from "../components/player/FidePlayerList";
+import FidePlayerPlot from "../components/player/FidePlayerPlot";
 import PolandTournaments from "../components/PolandTournaments";
 import type { Stat } from "../components/stats/ColorStats";
 import GamesStats from "../components/stats/GamesStats";
@@ -247,18 +248,25 @@ const Player = () => {
               <OpeningsStats name={name || ""} stats={stats} />
             )}
           </div>
-          <img
-            alt="Rating plot"
-            crossOrigin="anonymous"
-            id="graph"
-            onError={(event: React.SyntheticEvent) => {
-              const target = event.target as HTMLElement;
-              target.parentElement?.remove();
-            }}
-            src={`${API.BASE_URL + API.graph}svg/${encodeURIComponent(
-              name || "",
-            )}`}
-          />
+          <div className="graph">
+            {fidePlayers.length > 0 ? (
+              fidePlayers.map((player) => (
+                <FidePlayerPlot fideid={player.fideid} key={player.fideid} />
+              ))
+            ) : (
+              <img
+                alt="Rating plot"
+                crossOrigin="anonymous"
+                onError={(event: React.SyntheticEvent) => {
+                  const target = event.target as HTMLElement;
+                  target.parentElement?.remove();
+                }}
+                src={`${API.BASE_URL + API.graph}svg/${encodeURIComponent(
+                  name || "",
+                )}`}
+              />
+            )}
+          </div>
         </div>
         {name ? <PolandTournaments name={name} /> : null}
         {name ? <FideTournaments name={name} /> : null}

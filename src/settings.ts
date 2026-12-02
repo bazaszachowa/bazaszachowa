@@ -22,6 +22,7 @@ const API = {
   dumps: "/base/dumps",
   extremes: "/player/limit/",
   fide: "/player/fide/",
+  fideHistory: "/player/fide/history/",
   game: "/game/",
   games: {
     filter: "/games/opening/",
