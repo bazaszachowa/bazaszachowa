@@ -321,6 +321,13 @@ export default defineConfig([
 
     languageOptions,
 
+    settings: {
+      "import/resolver": {
+        typescript: true,
+        node: true,
+      },
+    },
+
     rules,
   },
   {
