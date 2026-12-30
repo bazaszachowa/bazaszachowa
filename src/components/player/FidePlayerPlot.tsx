@@ -123,7 +123,7 @@ const FidePlayerPlot = ({ fideid }: Properties) => {
   }
 
   if (loadError) {
-    return <div>{loadError}</div>;
+    return <div className="error" />;
   }
 
   if (history.length === 0) {
