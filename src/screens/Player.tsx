@@ -249,23 +249,21 @@ const Player = () => {
             )}
           </div>
           <div className="graph">
-            {fidePlayers.length > 0 ? (
+            {fidePlayers.length > 0 &&
               fidePlayers.map((player) => (
                 <FidePlayerPlot fideid={player.fideid} key={player.fideid} />
-              ))
-            ) : (
-              <img
-                alt="Rating plot"
-                crossOrigin="anonymous"
-                onError={(event: React.SyntheticEvent) => {
-                  const target = event.target as HTMLElement;
-                  target.parentElement?.remove();
-                }}
-                src={`${API.BASE_URL + API.graph}svg/${encodeURIComponent(
-                  name || "",
-                )}`}
-              />
-            )}
+              ))}
+            <img
+              alt="Rating plot"
+              crossOrigin="anonymous"
+              onError={(event: React.SyntheticEvent) => {
+                const target = event.target as HTMLElement;
+                target.parentElement?.remove();
+              }}
+              src={`${API.BASE_URL + API.graph}svg/${encodeURIComponent(
+                name || "",
+              )}`}
+            />
           </div>
         </div>
         {name ? <PolandTournaments name={name} /> : null}
